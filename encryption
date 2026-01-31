@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Text Encryptor / Decryptor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Text Encryptor / Decryptor</h1>
+
+    <section class="panel">
+      <label for="plaintext">Plaintext</label>
+      <textarea id="plaintext" rows="6" placeholder="Type text to encrypt..."></textarea>
+
+      <label for="password">Password (used to derive key)</label>
+      <input id="password" type="password" placeholder="Enter password">
+
+      <div class="buttons">
+        <button id="encryptBtn">Encrypt</button>
+        <button id="decryptBtn">Decrypt</button>
+        <button id="clearBtn">Clear</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <label for="output">Output (Base64: salt||iv||ciphertext)</label>
+      <textarea id="output" rows="6" placeholder="Encrypted output will appear here..."></textarea>
+      <div class="buttons">
+        <button id="copyBtn">Copy Output</button>
+      </div>
+      <div id="status" class="status"></div>
+    </section>
+
+    <section class="notes">
+      <h2>Notes</h2>
+      <ul>
+        <li>This demo uses PBKDF2 (SHA-256) to derive a 256-bit AES-GCM key from your password and a random 16-byte salt.</li>
+        <li>A random 12-byte IV is used for AES-GCM to ensure unique ciphertexts.</li>
+        <li>The output is Base64(salt || iv || ciphertext). Keep it safe; the password is required to decrypt.</li>
+        <li>For real applications consider using secure key storage & server-side protections instead of raw passwords in the browser.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
